@@ -1,15 +1,3 @@
----
-{
-  "id": "file_b0wnqfn5",
-  "filetype": "document",
-  "filename": "README",
-  "created_at": "2026-12-03T12:43:14.663Z",
-  "updated_at": "2026-12-03T12:43:42.806Z",
-  "meta": {
-    "location": "/"
-  }
-}
----
 # Évaluation de systèmes de recherche d'information
 
 Projet de groupe – Recherche d'Information, M2 SII, USTHB (2026/2027).
@@ -52,12 +40,12 @@ Précision, rappel, F1, courbes précision-rappel (brute et interpolée), MAP et
 
 | Membre | Tâche | Responsable |
 |---|---|---|
-| 1 | Prétraitement, indexation, VSM, LSI | Chahinez |
-| 2 | BIR et BM25 | Kaouthar |
-| 3 | Modèles de langue | Meriem |
-| 4 | Métriques d'évaluation | Chahd |
-| 5 | Learning to Rank (bonus) | Issra |
-| 6 | Interface, intégration, rapport | Nour |
+| 1 | Prétraitement, indexation, VSM, LSI | CHAHINEZ BENAICHA |
+| 2 | BIR et BM25 | Berbachi serir kaouthar |
+| 3 | Modèles de langue | Louriachi Meriem |
+| 4 | Métriques d'évaluation | Mamen chahd dhikra |
+| 5 | Learning to Rank (bonus) | louri issra |
+| 6 | Interface, intégration, rapport | Saidani Nour |
 
 ## Démarrage rapide
 
