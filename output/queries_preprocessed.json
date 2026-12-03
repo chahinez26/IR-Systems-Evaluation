@@ -1,0 +1,545 @@
+{
+ "1": {
+  "text": "the crystalline lens in vertebrates, including humans.",
+  "terms": [
+   "crystallin",
+   "len",
+   "vertebr",
+   "includ",
+   "human"
+  ]
+ },
+ "2": {
+  "text": "the relationship of blood and cerebrospinal fluid oxygen concentrations or partial pressures.  a method of interest is polarography.",
+  "terms": [
+   "relationship",
+   "blood",
+   "cerebrospin",
+   "fluid",
+   "oxygen",
+   "concentr",
+   "partial",
+   "pressur",
+   "method",
+   "interest",
+   "polarographi"
+  ]
+ },
+ "3": {
+  "text": "electron microscopy of lung or bronchi.",
+  "terms": [
+   "electron",
+   "microscopi",
+   "lung",
+   "bronchi"
+  ]
+ },
+ "4": {
+  "text": "tissue culture of lung or bronchial neoplasms.",
+  "terms": [
+   "tissu",
+   "cultur",
+   "lung",
+   "bronchial",
+   "neoplasm"
+  ]
+ },
+ "5": {
+  "text": "the crossing of fatty acids through the placental barrier.  normal fatty acid levels in placenta and fetus.",
+  "terms": [
+   "cross",
+   "fatti",
+   "acid",
+   "placent",
+   "barrier",
+   "normal",
+   "fatti",
+   "acid",
+   "level",
+   "placenta",
+   "fetu"
+  ]
+ },
+ "6": {
+  "text": "ventricular septal defect occurring in association with aortic regurgitation.",
+  "terms": [
+   "ventricular",
+   "septal",
+   "defect",
+   "occur",
+   "associ",
+   "aortic",
+   "regurgit"
+  ]
+ },
+ "7": {
+  "text": "radioisotopes in heart scanning.  mainly used in diagnosis of pericardial effusions.  also used to study tumors, heart enlargement, aneurysms and pericardial thickening.  technetium, rihsa, radioactive hippurate, cholegraffin are used.",
+  "terms": [
+   "radioisotop",
+   "heart",
+   "scan",
+   "mainli",
+   "use",
+   "diagnosi",
+   "pericardi",
+   "effus",
+   "also",
+   "use",
+   "studi",
+   "tumor",
+   "heart",
+   "enlarg",
+   "aneurysm",
+   "pericardi",
+   "thicken",
+   "technetium",
+   "rihsa",
+   "radioact",
+   "hippur",
+   "cholegraffin",
+   "use"
+  ]
+ },
+ "8": {
+  "text": "the effects of drugs on the bone marrow of man and animals, specifically the effect of pesticides.  also, the significance of bone marrow changes.",
+  "terms": [
+   "effect",
+   "drug",
+   "bone",
+   "marrow",
+   "man",
+   "anim",
+   "specif",
+   "effect",
+   "pesticid",
+   "also",
+   "signific",
+   "bone",
+   "marrow",
+   "chang"
+  ]
+ },
+ "9": {
+  "text": "the use of induced hypothermia in heart surgery, neurosurgery, head injuries and infectious diseases.",
+  "terms": [
+   "use",
+   "induc",
+   "hypothermia",
+   "heart",
+   "surgeri",
+   "neurosurgeri",
+   "head",
+   "injuri",
+   "infecti",
+   "diseas"
+  ]
+ },
+ "10": {
+  "text": "neoplasm immunology.",
+  "terms": [
+   "neoplasm",
+   "immunolog"
+  ]
+ },
+ "11": {
+  "text": "blood or urinary steroids in human breast or prostatic neoplasms.",
+  "terms": [
+   "blood",
+   "urinari",
+   "steroid",
+   "human",
+   "breast",
+   "prostat",
+   "neoplasm"
+  ]
+ },
+ "12": {
+  "text": "effect of azathioprine on systemic lupus erythematosus, particularly in regard to renal lesions.",
+  "terms": [
+   "effect",
+   "azathioprin",
+   "system",
+   "lupu",
+   "erythematosu",
+   "particularli",
+   "regard",
+   "renal",
+   "lesion"
+  ]
+ },
+ "13": {
+  "text": "bacillus subtilis phages and genetics, with particular reference to transduction.",
+  "terms": [
+   "bacillu",
+   "subtili",
+   "phage",
+   "genet",
+   "particular",
+   "refer",
+   "transduct"
+  ]
+ },
+ "14": {
+  "text": "renal amyloidosis as a complication of tuberculosis and the effects of steroids on this condition.  only the terms kidney diseases and nephrotic syndrome were selected by the requester.  prednisone and prednisolone are the only steroids of interest.",
+  "terms": [
+   "renal",
+   "amyloidosi",
+   "complic",
+   "tuberculosi",
+   "effect",
+   "steroid",
+   "condit",
+   "term",
+   "kidney",
+   "diseas",
+   "nephrot",
+   "syndrom",
+   "select",
+   "request",
+   "prednison",
+   "prednisolon",
+   "steroid",
+   "interest"
+  ]
+ },
+ "15": {
+  "text": "homonymous hemianopsia in visual aphasia, particularly measurement and assessment.  gerstmann's syndrome and agnosia are also of interest.",
+  "terms": [
+   "homonym",
+   "hemianopsia",
+   "visual",
+   "aphasia",
+   "particularli",
+   "measur",
+   "assess",
+   "gerstmann",
+   "syndrom",
+   "agnosia",
+   "also",
+   "interest"
+  ]
+ },
+ "16": {
+  "text": "separation anxiety in infancy (i.e. up to two years of age) and in preschool children, particularly separation of a child from its mother.",
+  "terms": [
+   "separ",
+   "anxieti",
+   "infanc",
+   "i.e.",
+   "two",
+   "year",
+   "age",
+   "preschool",
+   "children",
+   "particularli",
+   "separ",
+   "child",
+   "mother"
+  ]
+ },
+ "17": {
+  "text": "nickel in nutrition:  requirements for methods for analysis; relation with enzyme systems; toxicity of, in humans and laboratory animals; deficiency signs and symptoms; level in various foodstuffs; level in blood and tissues.",
+  "terms": [
+   "nickel",
+   "nutrit",
+   "requir",
+   "method",
+   "analysi",
+   "relat",
+   "enzym",
+   "system",
+   "toxic",
+   "human",
+   "laboratori",
+   "anim",
+   "defici",
+   "sign",
+   "symptom",
+   "level",
+   "variou",
+   "foodstuff",
+   "level",
+   "blood",
+   "tissu"
+  ]
+ },
+ "18": {
+  "text": "the toxicity of organic selenium compounds.",
+  "terms": [
+   "toxic",
+   "organ",
+   "selenium",
+   "compound"
+  ]
+ },
+ "19": {
+  "text": "excretion of phosphate or pyrophosphate in the urine or the effect of parathyroid hormone on kidney.",
+  "terms": [
+   "excret",
+   "phosphat",
+   "pyrophosph",
+   "urin",
+   "effect",
+   "parathyroid",
+   "hormon",
+   "kidney"
+  ]
+ },
+ "20": {
+  "text": "somatotropin as it effects bone, bone development, regeneration, resorption, bone cells, osteogenesis, physiologic calcification or ossification, cartilage and bone diseases in general.  somatotropin as it relates to hypophysectomy, pituitary function, diseases, dwarfism, neoplasms, hypopituitarism and hyperpituitarism, and growth in general.",
+  "terms": [
+   "somatotropin",
+   "effect",
+   "bone",
+   "bone",
+   "develop",
+   "regener",
+   "resorpt",
+   "bone",
+   "cell",
+   "osteogenesi",
+   "physiolog",
+   "calcif",
+   "ossif",
+   "cartilag",
+   "bone",
+   "diseas",
+   "gener",
+   "somatotropin",
+   "relat",
+   "hypophysectomi",
+   "pituitari",
+   "function",
+   "diseas",
+   "dwarfism",
+   "neoplasm",
+   "hypopituitar",
+   "hyperpituitar",
+   "growth",
+   "gener"
+  ]
+ },
+ "21": {
+  "text": "language development in infancy and pre-school age.",
+  "terms": [
+   "languag",
+   "develop",
+   "infanc",
+   "pre",
+   "school",
+   "age"
+  ]
+ },
+ "22": {
+  "text": "mycoplasma (infection or presence) in embryo, fetus, newborn infant or animal, or in pregnancy, gynecologic diseases, or as related to chromosomes or chromosome abnormalities.",
+  "terms": [
+   "mycoplasma",
+   "infect",
+   "presenc",
+   "embryo",
+   "fetu",
+   "newborn",
+   "infant",
+   "anim",
+   "pregnanc",
+   "gynecolog",
+   "diseas",
+   "relat",
+   "chromosom",
+   "chromosom",
+   "abnorm"
+  ]
+ },
+ "23": {
+  "text": "infantile autism.",
+  "terms": [
+   "infantil",
+   "autism"
+  ]
+ },
+ "24": {
+  "text": "compensatory renal hypertrophy - - stimulus resulting in mass increase (hypertrophy) and cell proliferation (hyperplasia) in the remaining kidney following unilateral nephrectomy in mammals.",
+  "terms": [
+   "compensatori",
+   "renal",
+   "hypertrophi",
+   "stimulu",
+   "result",
+   "mass",
+   "increas",
+   "hypertrophi",
+   "cell",
+   "prolifer",
+   "hyperplasia",
+   "remain",
+   "kidney",
+   "follow",
+   "unilater",
+   "nephrectomi",
+   "mammal"
+  ]
+ },
+ "25": {
+  "text": "use of chlorothiazide (diuril) or hydrochlorothiazide (hydrodiuril) in the treatment of nephogenic diabetes insipidus in children; also, use of low sodium diets and aldactone (spironolactone) in the treatment of childhood nephogenic diabetes insipidus.",
+  "terms": [
+   "use",
+   "chlorothiazid",
+   "diuril",
+   "hydrochlorothiazid",
+   "hydrodiuril",
+   "treatment",
+   "nephogen",
+   "diabet",
+   "insipidu",
+   "children",
+   "also",
+   "use",
+   "low",
+   "sodium",
+   "diet",
+   "aldacton",
+   "spironolacton",
+   "treatment",
+   "childhood",
+   "nephogen",
+   "diabet",
+   "insipidu"
+  ]
+ },
+ "26": {
+  "text": "methods for experimental production of and known causes of hydrocephalus in animals and humans.",
+  "terms": [
+   "method",
+   "experiment",
+   "product",
+   "known",
+   "caus",
+   "hydrocephalu",
+   "anim",
+   "human"
+  ]
+ },
+ "27": {
+  "text": "interested in the parasitic diseases.  filaria parasites found in primates, the insect vectors of filaria, the related diptera, i. e., culicoides, mosquitos, etc., that may serve as vectors of this infection-disease; also the life cycles and transmission of the filaria.  parasites and ecology of the taiwan monkey, macaca cyclopis, with emphasis on the filarial parasite, macacanema formosana.",
+  "terms": [
+   "interest",
+   "parasit",
+   "diseas",
+   "filaria",
+   "parasit",
+   "found",
+   "primat",
+   "insect",
+   "vector",
+   "filaria",
+   "relat",
+   "diptera",
+   "i.",
+   "e.",
+   "culicoid",
+   "mosquito",
+   "etc",
+   "may",
+   "serv",
+   "vector",
+   "infect",
+   "diseas",
+   "also",
+   "life",
+   "cycl",
+   "transmiss",
+   "filaria",
+   "parasit",
+   "ecolog",
+   "taiwan",
+   "monkey",
+   "macaca",
+   "cyclopi",
+   "emphasi",
+   "filari",
+   "parasit",
+   "macacanema",
+   "formosana"
+  ]
+ },
+ "28": {
+  "text": "palliation (temporary improvement) of cancer patients by using drugs, x-ray, surgery.",
+  "terms": [
+   "palliat",
+   "temporari",
+   "improv",
+   "cancer",
+   "patient",
+   "use",
+   "drug",
+   "x",
+   "ray",
+   "surgeri"
+  ]
+ },
+ "29": {
+  "text": "hereditary implications of prolonged neonatal obstructive jaundice associated with liver pathology.  there are but two relatively common well-defined pathologic entities that present as such:  1) bile duct or biliary atresia and 2) giant cell transformation of the liver often referred to as neonatal hepatitis.  information regarding liver and bile duct embryogenesis will be an important adjunct to papers on the disease processes.",
+  "terms": [
+   "hereditari",
+   "implic",
+   "prolong",
+   "neonat",
+   "obstruct",
+   "jaundic",
+   "associ",
+   "liver",
+   "patholog",
+   "two",
+   "rel",
+   "common",
+   "well",
+   "defin",
+   "patholog",
+   "entiti",
+   "present",
+   "1",
+   "bile",
+   "duct",
+   "biliari",
+   "atresia",
+   "2",
+   "giant",
+   "cell",
+   "transform",
+   "liver",
+   "often",
+   "refer",
+   "neonat",
+   "hepat",
+   "inform",
+   "regard",
+   "liver",
+   "bile",
+   "duct",
+   "embryogenesi",
+   "import",
+   "adjunct",
+   "paper",
+   "diseas",
+   "process"
+  ]
+ },
+ "30": {
+  "text": "hemophilia and christmas disease, especially in regard to the specific complication of pseudotumor formation (occurrence, pathogenesis, treatment, prognosis).",
+  "terms": [
+   "hemophilia",
+   "christma",
+   "diseas",
+   "especi",
+   "regard",
+   "specif",
+   "complic",
+   "pseudotumor",
+   "format",
+   "occurr",
+   "pathogenesi",
+   "treatment",
+   "prognosi"
+  ]
+ }
+}
