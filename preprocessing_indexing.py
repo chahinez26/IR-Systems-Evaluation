@@ -45,7 +45,7 @@ DATA = os.path.join(BASE, "data")
 OUT = os.path.join(BASE, "output")
 
 # ---------------------------------------------------------------------
-# PRÉTRAITEMENT (copie exacte des LAB 1-4)
+# PRÉTRAITEMENT 
 # ---------------------------------------------------------------------
 try:
     STOP = set(stopwords.words("english"))
@@ -217,7 +217,7 @@ def build_index():
 
 
 # ---------------------------------------------------------------------
-# CHARGEMENT (pour les autres membres)
+# CHARGEMENT (pour les autres taches)
 # ---------------------------------------------------------------------
 def load_index():
     """Recharge l'index sans refaire le prétraitement.
