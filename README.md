@@ -1,3 +1,15 @@
+---
+{
+  "id": "file_e2cpt3v5",
+  "filetype": "document",
+  "filename": "README",
+  "created_at": "2026-12-09T17:52:30.992Z",
+  "updated_at": "2026-12-09T17:52:31.115Z",
+  "meta": {
+    "location": "/"
+  }
+}
+---
 # Évaluation de systèmes de recherche d'information
 
 Projet de groupe – Recherche d'Information, M2 SII, USTHB (2026/2027).
