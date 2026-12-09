@@ -1,0 +1,131 @@
+==============================================================================
+PROJET : IR Systems Evaluation (collection MEDLINE) - USTHB M2 SII 2026/2027
+PARTIE DU MEMBRE 2 : Modèles probabilistes BIR (classique et étendu) + BM25
+Fichier de code : bir_bm25.py
+==============================================================================
+
+
+1. ROLE DE CETTE PARTIE DANS LE PROJET
+--------------------------------------
+Le projet compare plusieurs modèles de recherche d'information (RI) sur la
+collection MEDLINE (1033 documents, 30 requêtes, jugements de pertinence
+MED.REL).
+
+  Membre 1 : prétraitement + indexation communs, puis VSM + LSI
+  Membre 2 : BIR + BM25                          <-- cette partie
+  Membre 3 : modèles de langue
+  Membres 4 et 5 : métriques d'évaluation
+  Membre 6 : interface et intégration
+
+Le Membre 2 utilise l'index commun construit par le Membre 1
+(preprocessing_indexing.load_index()) et fournit, pour chaque requête, un
+classement des 1033 documents par ordre décroissant de score (RSV).
+Les Membres 4/5 s'en servent pour calculer les métriques, et le Membre 6
+pour l'interface.
+
+
+2. LES MODELES IMPLEMENTES (5 au total)
+---------------------------------------
+Les formules sont celles du cours (chapitre 6, Dr. I. Bida) et du Lab 3.
+
+Notations :
+  N     nombre total de documents (1033)
+  n_i   nombre de documents contenant le terme t_i
+  R     nombre de documents pertinents pour la requête
+  r_i   nombre de documents pertinents contenant t_i
+  tf    fréquence du terme dans le document
+  dl    longueur du document, avdl = longueur moyenne
+  Les sommes portent sur les termes de la requête présents dans le document.
+
+2.1 BIR classique SANS données d'apprentissage (formule lissée)
+    On suppose p_i = 0,5 et q_i = n_i / N (Croft & Harper), soit r_i = 0.
+        RSV(q,d) = somme de  log( (N - n_i + 0,5) / (n_i + 0,5) )
+    Le document est vu comme binaire : seule la présence du terme compte.
+
+2.2 BIR classique AVEC données d'apprentissage (formule lissée)
+    Les jugements de pertinence (MED.REL) donnent R et r_i.
+        RSV(q,d) = somme de
+          log(  [(r_i + 0,5) / (R - r_i + 0,5)]
+              / [(n_i - r_i + 0,5) / (N - n_i - R + r_i + 0,5)] )
+
+2.3 BIR étendu (pondéré), avec et sans données d'apprentissage
+    On garde le même poids probabiliste c_i que dans les deux formules
+    ci-dessus, mais on tient compte de la fréquence des termes :
+        RSV(q,d_j) = somme de  w_ij * qtf_i * c_i
+    - w_ij : poids TF-IDF du terme i dans le document j
+    - qtf_i : poids du terme dans la requête = 1 (requête binaire, Lab 3)
+    - c_i : poids BIR sans pertinence (2.1) ou avec pertinence (2.2)
+
+2.4 BM25 (inspiré du modèle 2-Poisson)
+        RSV(q,d) = somme de
+          log((N - n_i + 0,5)/(n_i + 0,5))
+          x (k1 + 1) tf / ( k1 ((1 - b) + b dl/avdl) + tf )
+    Paramètres : k1 = 1,2 (saturation de la fréquence du terme)
+                 b  = 0,75 (normalisation par la longueur du document)
+    Les termes répétés dans la requête ne comptent qu'une seule fois.
+
+
+3. STRUCTURE DU CODE (bir_bm25.py)
+----------------------------------
+  bir_classic(idx, qid, use_relevance=False)   -> modèles 2.1 et 2.2
+  bir_extended(idx, qid, use_relevance=False)  -> modèle 2.3
+  bm25(idx, qid, k1=1.2, b=0.75)               -> modèle 2.4
+  run_all(idx)  -> {nom_du_modèle: {qid: [(doc_id, score), ...]}}
+
+Fonctions internes :
+  _query_terms : termes de la requête présents dans l'index
+  _bir_weights : calcule le poids c_i (avec ou sans pertinence)
+  _rank        : trie les documents par score décroissant
+                 (ex-aequo : numéro de document croissant)
+
+Lancer le fichier (python bir_bm25.py) affiche un contrôle rapide (MAP et
+P@10) des 5 modèles. Ce n'est pas l'évaluation officielle : celle-ci est
+faite par les Membres 4 et 5.
+
+Utilisation par les autres membres :
+    from bir_bm25 import run_all
+    resultats = run_all()
+    classement = resultats["BM25 (k1=1.2, b=0.75)"][1]   # requête 1
+
+
+4. RESULTATS DE CONTROLE (30 requêtes MEDLINE)
+----------------------------------------------
+  Modèle                              MAP     P@10
+  BIR classique (sans pertinence)     0,4751  0,5967
+  BIR classique (avec pertinence)     0,6437  0,7533
+  BIR étendu (sans pertinence)        0,5068  0,6300
+  BIR étendu (avec pertinence)        0,6224  0,7400
+  BM25 (k1=1,2, b=0,75)               0,5387  0,6700
+
+MAP = précision moyenne (moyenne sur les requêtes)
+P@10 = précision sur les 10 premiers documents
+
+
+5. ANALYSE
+----------
+- Sans données d'apprentissage, BM25 est le meilleur modèle (MAP 0,539). Il
+  tient compte de la fréquence des termes et de la longueur des documents, ce
+  que le BIR classique ne fait pas (document binaire).
+- Le BIR étendu (0,507) fait mieux que le BIR classique (0,475) : utiliser
+  les poids TF-IDF au lieu de la simple présence des termes améliore le
+  classement.
+- Avec données d'apprentissage, les scores augmentent fortement (0,644 pour
+  le BIR classique). Les jugements de pertinence apportent une information
+  très utile pour estimer p_i et q_i.
+- Dans notre expérience, le BIR classique avec pertinence (0,644) dépasse
+  le BIR étendu avec pertinence (0,622). Les poids TF-IDF n'apportent pas ici
+  de gain supplémentaire quand les probabilités sont déjà bien estimées.
+
+
+6. LIMITES ET REMARQUES A MENTIONNER DANS LE RAPPORT
+----------------------------------------------------
+- Les versions « avec pertinence » utilisent MED.REL, le même fichier de
+  jugements que celui de l'évaluation. Leurs scores sont donc optimistes : ce
+  n'est pas une comparaison équitable avec les modèles sans apprentissage.
+- Le logarithme est en base 10. La base ne change pas le classement.
+- k1 = 1,2 et b = 0,75 suivent le Lab 5 (le Lab 3 utilisait k1 = 1,5). On
+  pourrait tester d'autres valeurs.
+- Les termes de la requête absents de l'index sont ignorés.
+- Les valeurs de MAP et P@10 ci-dessus sont un contrôle rapide. Les valeurs
+  officielles à mettre dans le rapport sont celles calculées par les
+  Membres 4 et 5.
