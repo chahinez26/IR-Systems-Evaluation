@@ -1,0 +1,155 @@
+==============================================================================
+PROJET : IR Systems Evaluation (collection MEDLINE) - USTHB M2 SII 2026/2027
+PARTIE DU MEMBRE 3 : Modèles de langue (MLE, Add-1, Jelinek-Mercer, Dirichlet)
+Fichier de code : language_models.py
+==============================================================================
+
+
+1. ROLE DE CETTE PARTIE DANS LE PROJET
+--------------------------------------
+Le Membre 3 fournit les 4 modèles de langue du Lab 5 (modèles 8 à 11) :
+  8.  MLE (maximum de vraisemblance, sans lissage)
+  9.  Add-1 (lissage de Laplace)
+  10. Jelinek-Mercer (lambda = 0,2)
+  11. Dirichlet (mu = 0,3 x longueur moyenne des documents)
+
+Le code part de l'index commun du Membre 1 (preprocessing_indexing.load_index()),
+sans rien recalculer : matrice TF, longueurs dl, vocabulaire, requêtes déjà
+prétraitées. Pour chaque requête, il renvoie le classement des 1033 documents
+par ordre décroissant de score (même format que bir_bm25.py, lsi.py, vsm.py).
+
+Sources des formules : cours « Chapitre 9 : Modèle de langue pour la RI »
+(Dr I. Bida), Lab 4 (valeur de mu) et Lab 5 (valeur de lambda).
+
+
+2. LES MODELES IMPLEMENTES
+--------------------------
+Principe (cours, III.3) : on classe les documents par P(Q | M_d), la probabilité
+que le modèle de langue (unigramme) du document génère la requête :
+
+    RSV(Q, d) = produit sur les termes t de Q de P(t | d)
+
+Calculé en log-domaine (Lab 5) : score = somme de ln P(t | d).
+
+Notations :
+  tf     fréquence brute du terme t dans le document d
+  |d|    nombre de mots du document        |C| nombre de mots de la collection
+  P(t|C) = fréquence de t dans la collection / |C|       (cours, diapo 27)
+  N_avg  longueur moyenne des documents = |C| / N = 96191 / 1033 = 93,12
+
+2.1 MLE (diapos 12 et 36)
+        P(t|d) = tf / |d|
+    Un seul terme absent du document donne P(t|d) = 0, donc RSV = 0 (exemple
+    de la diapo 40 : RSV(Q, d2) = 0).
+
+2.2 Add-1 / Laplace (diapo 16)
+        P(t|d) = (tf + 1) / (|d| + |V|)        |V| = 9996 (vocabulaire de la collection)
+
+2.3 Jelinek-Mercer (diapo 25, exemple corrigé diapo 41)
+        P(t|d) = lambda x tf/|d| + (1 - lambda) x P(t|C)         lambda = 0,2
+    Dans le cours, lambda pondère le DOCUMENT : 20 % document, 80 % collection.
+
+2.4 Dirichlet (diapos 26-27, exemple corrigé diapo 43)
+        P(t|d) = (tf + mu x P(t|C)) / (|d| + mu)
+        mu = 0,3 x N_avg = 0,3 x 93,12 = 27,94         (formule du Lab 4, page 2)
+
+
+3. DEUX POINTS NON TRANCHES PAR LE COURS (interrupteurs en tête de language_models.py)
+-------------------------------------------------------------------------------------
+MLE_ZERO_RANKING
+  "tie" (défaut)  Les documents à RSV = 0 sont ex-aequo (ordre par identifiant),
+                  comme dans le cours. Sur MEDLINE, 27 requêtes sur 30 n'ont AUCUN
+                  document contenant tous les termes : le MLE est presque inutilisable.
+  "missing_terms" Extension hors cours : on classe les documents à RSV = 0 par nombre
+                  de termes manquants croissant, puis par vraisemblance.
+
+ADD1_VOCAB
+  "collection" (défaut)  |V| = 9996. Lecture de la diapo 16 (« V = ensemble de tous
+                  les n-grammes possibles ») ; seule lecture qui donne une vraie
+                  distribution (somme = 1, exigée par les diapos 7 et 14).
+  "document"      |V| = nombre de termes distincts du document. C'est le calcul de
+                  l'exercice de la diapo 21 (N = 25 + 7 = 32), reproduit exactement.
+                  Sur MEDLINE il favorise les documents courts : les 10 premiers
+                  documents font en moyenne 17,8 mots (contre 93,1 pour la collection,
+                  et 128,7 avec |V| = 9996), d'où MAP 0,0528 (section 5).
+
+Changer l'interrupteur puis relancer python language_models.py suffit.
+
+
+4. STRUCTURE DU CODE (language_models.py)
+-----------------------------------------
+  lm_mle(idx, qid)                  -> modèle 2.1
+  lm_laplace(idx, qid)              -> modèle 2.2
+  lm_jelinek_mercer(idx, qid)       -> modèle 2.3
+  lm_dirichlet(idx, qid)            -> modèle 2.4
+  run_all(idx)  -> {nom_du_modèle: {qid: [(doc_id, score), ...]}}
+
+Fonction interne _query_likelihood : moteur commun aux 4 modèles. Chaque modèle
+ne fournit que sa formule P(t|d) ; le moteur sélectionne les termes de la requête,
+passe en log-domaine, additionne et classe (ex-aequo : numéro de document croissant).
+
+Lancer le fichier (python language_models.py) :
+  - affiche un contrôle rapide (MAP et P@10) ;
+  - écrit output/LM_*_results.txt (même format que LSI_results.txt) à copier dans
+    raw_results/, puis python txt_to_csv.py les convertit en results/rankings/LM_*.csv.
+  Noms canoniques produits : LM_MLE, LM_Laplace, LM_JelinekMercer, LM_Dirichlet.
+
+Utilisation par les autres membres :
+    from language_models import run_all
+    resultats = run_all()
+
+
+5. RESULTATS DE CONTROLE (30 requêtes MEDLINE)
+----------------------------------------------
+  Modèle                                     MAP     P@10
+  MLE (RSV = 0 ex-aequo)                     0,0615  0,0700
+  Add-1 (|V| = 9996)                         0,4529  0,5833
+  Jelinek-Mercer (lambda = 0,2)              0,5077  0,6233
+  Dirichlet (mu = 27,94)                     0,4470  0,5867
+
+Variantes (interrupteurs) : MLE avec "missing_terms" : MAP 0,4661 ;
+Add-1 avec |V| = termes distincts du document : MAP 0,0528.
+
+MAP = précision moyenne (moyenne sur les requêtes). Contrôle rapide : les valeurs
+officielles du rapport sont celles calculées par le Membre 4.
+
+
+6. VERIFICATIONS FAITES
+-----------------------
+- Les exemples corrigés du cours sont reproduits exactement : MLE, Jelinek-Mercer
+  (lambda = 0,5) et Dirichlet (mu = 0,5) sur d1, d2 (diapos 38-43), et Add-1 sur
+  l'exercice de la diapo 21 (11/32 x 6/32 x 1/32 = 0,002014).
+- Les scores des 4 modèles sur les 30 requêtes x 1033 documents coïncident (écart
+  < 1e-10) avec un calcul indépendant en boucles Python à partir de
+  output/DocTermWeight_Porter.txt.
+- Les P(t|d) de MLE, Add-1 (|V| = 9996), Jelinek-Mercer et Dirichlet somment à 1
+  sur le vocabulaire (vérifié sur 3 documents : D1, D500, D1033).
+- txt_to_csv.py reconnaît les 4 fichiers : 30 requêtes x 1033 documents chacun.
+
+
+7. ANALYSE
+----------
+- Jelinek-Mercer (0,508) est le meilleur des 4 modèles de langue, devant Add-1
+  (0,453) et Dirichlet (0,447).
+- MLE (0,062) : pour 27 requêtes sur 30, aucun document ne contient tous les
+  termes ; tous les documents ont RSV = 0. C'est le problème des fréquences nulles
+  du cours (diapo 14), que le lissage corrige : Add-1, JM et Dirichlet passent
+  tous de 0,06 à plus de 0,44.
+- Add-1 « sur-lisse » (cours, diapo 21) : avec |V| = 9996 et des documents de 93
+  mots en moyenne, environ 99 % de la masse de probabilité d'un document de taille
+  moyenne vient des pseudo-comptes (9996 / (93 + 9996)).
+
+
+8. LIMITES ET REMARQUES A MENTIONNER DANS LE RAPPORT
+----------------------------------------------------
+- Les deux choix de la section 3 (MLE et Add-1) ne sont pas tranchés par le cours ;
+  les mentionner avec les valeurs de MAP des variantes.
+- lambda = 0,2 suit le Lab 5 (le Lab 4 utilisait 0,4). mu = 0,3 x N_avg suit le
+  Lab 4 ; aucun paramètre n'a été ajusté sur les requêtes d'évaluation.
+- Les termes de la requête absents du vocabulaire de la collection sont ignorés
+  (22 occurrences sur les 30 requêtes). Ils annuleraient RSV pour TOUS les documents.
+- Les termes répétés dans la requête comptent avec leur multiplicité (produit sur
+  la requête, comme dans le cours) : 38 occurrences répétées sur les 30 requêtes.
+- ln(0) est remplacé par -1000 dans les fichiers de résultats pour garder des
+  scores finis ; -1000 signifie « RSV = 0 ».
+- Le logarithme est népérien. La base ne change pas le classement.
