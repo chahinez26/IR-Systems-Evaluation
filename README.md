@@ -64,3 +64,12 @@ Précision, rappel, F1, courbes précision-rappel (brute et interpolée), MAP et
 ```bash
 pip install -r requirements.txt
 ```
+
+## Évaluation (métriques)
+
+```bash
+python evaluate.py       # tableaux dans results/metrics/, courbes dans results/figures/
+python test_metrics.py   # tests des métriques
+```
+
+Définitions et choix d'implémentation : `docs/explication_partie_metriques.txt`.

@@ -1,0 +1,67 @@
+==============================================================================
+PROJET : IR Systems Evaluation (MEDLINE) - PARTIES MÉTRIQUES 1 et 2
+==============================================================================
+
+1. FICHIERS
+-----------
+metrics_part1.py  Précision, Rappel, F1, courbes P-R (brute et interpolée), MAP, MAP interpolée
+metrics_part2.py  P@5, P@10, R-Precision, RR, DCG@20, nDCG@20, Gain (%)
+evaluate.py       évalue les 11 modèles (et LTR.csv s'il est ajouté), écrit tableaux et figures
+test_metrics.py   tests
+
+2. DÉFINITIONS (pertinence binaire, R = nombre de documents pertinents)
+-----------------------------------------------------------------------
+P = hits/k ; Rappel = hits/R ; F1 = 2PR/(P+R), sur les k = 20 premiers documents.
+Courbe brute : (R(i), P(i)) à chaque rang i ; la courbe moyenne est la moyenne
+  de P(i) et de R(i) sur les 30 requêtes au même rang i.
+Interpolée : P_interp(r) = max P(i) avec R(i) >= r, r = 0 ; 0,1 ; ... ; 1.
+AP = (1/R) somme P(i) rel_i ; MAP = moyenne des AP.
+AP interpolée = (1/R) somme, sur les documents pertinents retrouvés, de P_interp
+  au rappel atteint ; MAP interpolée = moyenne sur les requêtes (cours IV.4).
+Courbe d'une requête : un point par document pertinent retrouvé (cours IV.2).
+P@k = hits dans les k premiers / k ; R-Precision = P@R ; RR = 1/rang du 1er pertinent.
+DCG@20 = rel_1 + somme_{i=2..20} rel_i / log2(i)
+nDCG@20 = DCG@20 / IDCG@20 (IDCG : min(20, R) pertinents en tête).
+Gain (%) = (nDCG_A - nDCG_B) / nDCG_B x 100, avec nDCG@20 moyen sur I1-I10.
+F1 et les autres mesures sont calculés par requête puis moyennés.
+
+3. CONFORMITÉ AU COURS (chapitre 7) ET CHOIX PERSONNELS
+-------------------------------------------------------
+Conformes : DCG = rel_1 + somme rel_i / log2(i) ; interpolation max sur les 11
+niveaux ; AP ; F = 2PR/(P+R) ; P@X ; R-Précision ; RR ; nDCG ; Gain.
+Le cours considère qu'un gain >= 5 % est une amélioration réelle.
+Choix non fixés par le cours :
+- k = 20 pour Précision/Rappel/F1 (python evaluate.py --cutoff 10) : le cours les
+  calcule sur les documents retournés, or nos modèles les classent tous.
+- Courbe brute moyenne : moyenne de P et R au même rang (le cours compare les
+  systèmes avec les courbes interpolées moyennes : à privilégier dans le rapport).
+- Gain : référence = VSM ; gain_matrix_Q1_Q10.csv donne toutes les paires.
+- MED.REL est binaire : rel_i = 0 ou 1.
+
+4. ANALYSE (valeurs avec les choix par défaut)
+----------------------------------------------
+Modèles SANS jugements de pertinence :
+  MAP (30 requêtes)     : LSI 0,5432 > BM25 0,5387 > VSM 0,5133
+  nDCG@20 (30 requêtes) : BM25 0,6627 > VSM 0,6527 > BIR étendu 0,6228
+  nDCG@20 (I1-I10)      : VSM 0,6618 > BM25 0,6504 > LSI 0,6302
+Il n'y a donc pas un gagnant unique : le classement dépend de la métrique.
+BIR avec pertinence obtient les meilleurs scores (MAP 0,6437), mais il apprend
+ses poids sur MED.REL, qui sert aussi à l'évaluer : comparaison optimiste.
+MLE (MAP 0,0615) : sans lissage, les probabilités nulles rendent les documents
+ex-aequo (classés par identifiant).
+
+5. TESTS
+--------
+- Exemple calculé à la main pour toutes les métriques.
+- P@5, P@10, P@20, rappel@20, AP, R-Precision, RR et nDCG@20 (variante
+  log2(i+1)) identiques à trec_eval sur 11 modèles x 30 requêtes (2640 valeurs).
+- Interpolation comparée à un calcul indépendant.
+- Exemples corrigés du cours (P/R, AP, P@X, R-Précision, RR, DCG, IDCG).
+- Comparaison trec_eval : pip install pytrec_eval-terrier (facultatif).
+
+6. INTERFACE
+------------
+from evaluate import load_rankings, load_qrels, evaluate_all, mean_curves
+q = load_qrels() ; r = load_rankings(qrels=q)
+per_query, summary = evaluate_all(r, q)
+raw, interp, interp_par_requete = mean_curves(r, q)
